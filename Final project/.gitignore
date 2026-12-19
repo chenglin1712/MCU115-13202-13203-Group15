@@ -1,0 +1,11 @@
+*.iml
+.gradle
+/local.properties
+/build
+/app/build
+/captures
+.DS_Store
+.idea/
+.kotlin/
+# Firebase 設定檔含專案金鑰，不進版控（請照 README 自行下載）
+/app/google-services.json

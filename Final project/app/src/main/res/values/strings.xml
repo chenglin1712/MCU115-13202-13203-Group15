@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">原語</string>
+    <string name="brand_en">YUAN・YU</string>
+    <string name="brand_tagline">族語學習</string>
+
+    <!-- 登入／註冊 -->
+    <string name="tab_login">登入</string>
+    <string name="tab_register">註冊</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">密碼</string>
+    <string name="hint_nickname">暱稱</string>
+    <string name="btn_login">登入</string>
+    <string name="btn_register">註冊</string>
+    <string name="firebase_missing">尚未設定 Firebase（缺少 google-services.json），無法登入</string>
+    <string name="err_email_empty">請輸入 Email</string>
+    <string name="err_password_empty">請輸入密碼</string>
+    <string name="err_password_short">密碼至少 6 個字元</string>
+    <string name="err_nickname_empty">請輸入暱稱</string>
+    <string name="err_invalid_email">Email 格式不正確</string>
+    <string name="err_wrong_credential">Email 或密碼錯誤</string>
+    <string name="err_email_in_use">這個 Email 已經註冊過了</string>
+    <string name="err_weak_password">密碼太簡單，請至少 6 個字元</string>
+    <string name="err_network">網路連線失敗，請檢查網路</string>
+    <string name="err_too_many">嘗試次數過多，請稍後再試</string>
+    <string name="err_unknown">發生錯誤，請稍後再試</string>
+
+    <!-- 導覽 -->
+    <string name="nav_search">查詞</string>
+    <string name="nav_favorites">收藏</string>
+    <string name="nav_timer">計時</string>
+    <string name="nav_record">紀錄</string>
+
+    <!-- 族語查詞 -->
+    <string name="search_title">族語查詞</string>
+    <string name="search_hint">輸入中文或族語詞</string>
+    <string name="btn_search">搜尋</string>
+    <string name="search_start_hint">選擇族語，輸入中文或族語詞開始查詢</string>
+    <string name="search_empty">找不到符合的詞條</string>
+    <string name="search_loading">查詢中…</string>
+    <string name="search_offline_cached">目前離線，顯示先前查過的結果</string>
+    <string name="search_offline_none">目前離線，而且這個詞還沒查過</string>
+    <string name="search_failed">查詢失敗，請稍後再試</string>
+    <string name="search_count">找到 %1$d 筆</string>
+    <string name="cd_add_favorite">加入收藏</string>
+    <string name="cd_remove_favorite">取消收藏</string>
+    <string name="no_meaning">（無中文解釋）</string>
+
+    <!-- 收藏 -->
+    <string name="fav_title">我的收藏</string>
+    <string name="fav_empty">還沒有收藏的詞，到「查詞」按愛心加入</string>
+    <string name="btn_remove">移除</string>
+    <string name="fav_confirm_title">移除收藏</string>
+    <string name="fav_confirm_message">確定要把「%1$s」從收藏移除嗎？</string>
+    <string name="fav_removed">已移除</string>
+
+    <!-- 計時 -->
+    <string name="timer_title">學習計時</string>
+    <string name="label_tribe">族語</string>
+    <string name="label_duration">時長</string>
+    <string name="btn_start">開始</string>
+    <string name="btn_end">結束</string>
+    <string name="timer_idle">選擇族語與時長，按「開始」專心學習</string>
+    <string name="timer_running">學習中，退到背景也會繼續倒數</string>
+    <string name="timer_done">✓ 完成！辛苦了</string>
+    <string name="timer_stopped">已提早結束</string>
+    <string name="notif_channel_running">學習計時</string>
+    <string name="notif_channel_done">學習完成提醒</string>
+    <string name="notif_running_title">學習中：%1$s</string>
+    <string name="notif_running_text">剩餘 %1$s</string>
+    <string name="notif_done_title">學習時間到了</string>
+    <string name="notif_done_text">%1$s 學習 %2$d 分鐘完成，辛苦了！</string>
+    <string name="notif_perm_denied">未開啟通知權限，計時仍會進行，但看不到通知</string>
+
+    <!-- 紀錄 -->
+    <string name="record_title">使用紀錄</string>
+    <string name="today_study">今日學習時間</string>
+    <string name="sessions_title">學習紀錄</string>
+    <string name="pages_title">頁面停留時間</string>
+    <string name="no_sessions">還沒有學習紀錄</string>
+    <string name="no_pages">還沒有頁面紀錄</string>
+    <string name="btn_feedback">意見回饋</string>
+    <string name="btn_logout">登出</string>
+    <string name="status_done">✓ 完成</string>
+    <string name="status_early">■ 提早結束</string>
+    <string name="duration_min_sec">%1$d 分 %2$02d 秒</string>
+    <string name="duration_sec">%1$d 秒</string>
+    <string name="session_sub">%1$s · 預計 %2$d 分鐘</string>
+    <string name="page_sub">共 %1$d 次</string>
+
+    <!-- 回饋 -->
+    <string name="feedback_title">意見回饋</string>
+    <string name="label_feedback_type">回饋類型</string>
+    <string name="label_rating">整體評價</string>
+    <string name="hint_feedback">說說你的想法…</string>
+    <string name="btn_submit">送出</string>
+    <string name="btn_cancel">取消</string>
+    <string name="feedback_thanks">謝謝你的回饋！</string>
+    <string name="feedback_empty">請輸入回饋內容</string>
+    <string name="feedback_no_rating">請給個星等</string>
+
+    <string-array name="duration_labels">
+        <item>5 分鐘</item>
+        <item>15 分鐘</item>
+        <item>30 分鐘</item>
+    </string-array>
+    <string-array name="feedback_types">
+        <item>功能建議</item>
+        <item>錯誤回報</item>
+        <item>詞條勘誤</item>
+        <item>其他</item>
+    </string-array>
+</resources>
