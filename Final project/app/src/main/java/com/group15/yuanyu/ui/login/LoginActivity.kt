@@ -11,6 +11,10 @@ import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.UserProfileChangeRequest
+import androidx.lifecycle.lifecycleScope
+import com.group15.yuanyu.data.UserRepository
+import com.group15.yuanyu.util.awaitResult
+import kotlinx.coroutines.launch
 import com.group15.yuanyu.R
 import com.group15.yuanyu.databinding.ActivityLoginBinding
 import com.group15.yuanyu.ui.MainActivity
@@ -42,6 +46,10 @@ class LoginActivity : AppCompatActivity() {
             override fun onTabReselected(tab: TabLayout.Tab) = Unit
         })
         binding.submit.setOnClickListener { submit() }
+        binding.btnForgot.setOnClickListener {
+            val email = binding.email.text?.toString()?.trim().orEmpty()
+            ForgotPasswordDialogFragment.newInstance(email).show(supportFragmentManager, "forgot")
+        }
 
         if (!firebaseReady) showError(getString(R.string.firebase_missing))
     }
@@ -50,6 +58,7 @@ class LoginActivity : AppCompatActivity() {
         registerMode = register
         binding.nicknameLayout.visibility = if (register) android.view.View.VISIBLE else android.view.View.GONE
         binding.submit.setText(if (register) R.string.btn_register else R.string.btn_login)
+        binding.btnForgot.visibility = if (register) android.view.View.GONE else android.view.View.VISIBLE
         clearErrors()
     }
 
@@ -87,8 +96,17 @@ class LoginActivity : AppCompatActivity() {
         if (registerMode) {
             auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener { task ->
                 if (task.isSuccessful) {
-                    val profile = UserProfileChangeRequest.Builder().setDisplayName(nickname).build()
-                    task.result.user?.updateProfile(profile)?.addOnCompleteListener { goMain() } ?: goMain()
+                    val user = task.result.user
+                    lifecycleScope.launch {
+                        // 以下任一步失敗都不擋註冊：個人資料之後在「我的」頁讀取時會自動補建
+                        runCatching {
+                            val profile = UserProfileChangeRequest.Builder().setDisplayName(nickname).build()
+                            user?.updateProfile(profile)?.awaitResult()
+                        }
+                        runCatching { UserRepository().createOnRegister(nickname) }
+                        runCatching { user?.sendEmailVerification()?.awaitResult() }
+                        goMain()
+                    }
                 } else {
                     fail(task.exception)
                 }

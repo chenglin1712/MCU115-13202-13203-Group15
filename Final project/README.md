@@ -47,7 +47,16 @@ adb exec-out screencap -p > screenshot.png
 `favorites`、`search_cache`、`study_sessions`、`page_visits`、`feedback` 共五張表。
 
 ## API
-`POST https://35.221.174.29/api/v1/dictionary/key/`，body `{"keyword":"水","tribe":"泰雅"}`；登入後自動帶 Firebase ID token（`data/api/ApiClient.kt`）。
+- 搜尋：`POST https://35.221.174.29/api/v1/dictionary/key/`，body `{"keyword":"水","tribe":"泰雅"}`
+- 全部單字（查詞頁預設列表）：`POST .../api/v1/dictionary/all/`，body `{"tribe":"泰雅","limit":50,"offset":0,"letter":"b"}`，回傳 `total` 與 `available_letters`；查詞頁每次載入 50 筆，捲到底自動載入下一頁，上方字母列可篩選首字母。
+- 登入後自動帶 Firebase ID token（`data/api/ApiClient.kt`）。
+
+## 「我的」帳戶頁（`ui/account/`）
+與網站共用同一份 Firestore `users/{uid}`（欄位 `name`、`email`、`identity`、`joinDate`、`avatarUrl`…），App 與網站的個人資料互通。
+- 顯示頭像／暱稱／Email／Email 驗證狀態；可修改暱稱、身分（學生／教師／其他）並儲存（`data/UserRepository.kt`）。
+- 變更密碼（先用目前密碼重新驗證）、未驗證時可重寄驗證信、登入頁「忘記密碼？」寄重設信。
+- 登出按鈕在這一頁。
+- 選用：頭像上傳走 Cloudinary unsigned upload。在 `local.properties` 加入 `cloudinary.cloudName=...` 與 `cloudinary.uploadPreset=...`（與網站 `.env` 的 `VITE_CLOUDINARY_*` 相同）後重新編譯，「更換頭像」按鈕才會出現；沒設定時只是不顯示這個按鈕。
 
 ## 與計畫書的小差異
 - 字型：使用 Android 系統內建的黑體／宋體（`sans-serif`／`serif`，中文由系統的 Noto CJK 提供），沒有另外下載 Noto Sans/Serif TC，避免依賴 Google Fonts 網路下載。

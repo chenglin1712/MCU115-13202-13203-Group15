@@ -30,6 +30,7 @@
     <string name="nav_favorites">收藏</string>
     <string name="nav_timer">計時</string>
     <string name="nav_record">紀錄</string>
+    <string name="nav_account">我的</string>
 
     <!-- 族語查詞 -->
     <string name="search_title">族語查詞</string>
@@ -42,6 +43,11 @@
     <string name="search_offline_none">目前離線，而且這個詞還沒查過</string>
     <string name="search_failed">查詢失敗，請稍後再試</string>
     <string name="search_count">找到 %1$d 筆</string>
+    <string name="letter_all">全部</string>
+    <string name="browse_total">%1$s・共 %2$d 筆</string>
+    <string name="browse_total_letter">%1$s・%2$s 開頭・共 %3$d 筆</string>
+    <string name="browse_empty">這個族語目前沒有詞條</string>
+    <string name="browse_loaded_all">已顯示全部</string>
     <string name="cd_add_favorite">加入收藏</string>
     <string name="cd_remove_favorite">取消收藏</string>
     <string name="no_meaning">（無中文解釋）</string>
@@ -99,6 +105,54 @@
     <string name="feedback_empty">請輸入回饋內容</string>
     <string name="feedback_no_rating">請給個星等</string>
 
+    <!-- 我的 -->
+    <string name="account_title">我的帳戶</string>
+    <string name="account_avatar">頭像</string>
+    <string name="account_edit_title">個人資料</string>
+    <string name="label_identity">身分</string>
+    <string name="label_join_date">加入日期</string>
+    <string name="account_security_title">帳號安全</string>
+    <string name="btn_save">儲存變更</string>
+    <string name="btn_saving">儲存中…</string>
+    <string name="btn_retry">重新載入</string>
+    <string name="btn_change_avatar">更換頭像</string>
+    <string name="btn_change_password">變更密碼</string>
+    <string name="btn_resend_verify">重寄驗證信</string>
+    <string name="btn_refresh_verify">我已完成驗證</string>
+    <string name="verified_tag">✓ 已驗證</string>
+    <string name="unverified_tag">! 尚未驗證</string>
+    <string name="verify_hint">你的 Email 還沒有驗證。請到信箱點擊驗證連結，完成後按「我已完成驗證」。</string>
+    <string name="verify_sent">驗證信已寄出，請到信箱收信</string>
+    <string name="verify_still_no">還沒有驗證成功，請先點擊信裡的連結</string>
+    <string name="profile_saved">已儲存</string>
+    <string name="avatar_uploading">頭像上傳中…</string>
+    <string name="avatar_uploaded">頭像已上傳，記得按「儲存變更」</string>
+    <string name="err_name_empty">暱稱不能是空的</string>
+    <string name="err_recent_login">為了安全，請重新登入後再試一次</string>
+    <string name="err_permission">沒有權限執行這個操作</string>
+    <string name="err_upload">頭像上傳失敗，請稍後再試</string>
+    <string name="err_load_profile">讀取個人資料失敗</string>
+
+    <!-- 變更密碼／忘記密碼 -->
+    <string name="hint_current_password">目前密碼</string>
+    <string name="hint_new_password">新密碼</string>
+    <string name="hint_confirm_password">確認新密碼</string>
+    <string name="err_current_empty">請輸入目前密碼</string>
+    <string name="err_confirm_mismatch">兩次輸入的新密碼不一致</string>
+    <string name="err_wrong_current">目前密碼不正確</string>
+    <string name="err_same_password">新密碼不能和目前密碼相同</string>
+    <string name="password_changed">密碼已變更</string>
+    <string name="btn_forgot">忘記密碼？</string>
+    <string name="forgot_title">忘記密碼</string>
+    <string name="forgot_desc">輸入註冊時使用的 Email，我們會寄一封重設密碼的信給你。</string>
+    <string name="btn_send_reset">寄送重設信</string>
+    <string name="reset_sent">如果這個 Email 有註冊，重設信已寄出，請到信箱收信</string>
+
+    <string-array name="identity_options">
+        <item>學生</item>
+        <item>教師</item>
+        <item>其他</item>
+    </string-array>
     <string-array name="duration_labels">
         <item>5 分鐘</item>
         <item>15 分鐘</item>

@@ -2,6 +2,8 @@ package com.group15.yuanyu.data.api
 
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
+import com.group15.yuanyu.data.model.AllWordsRequest
+import com.group15.yuanyu.data.model.AllWordsResponse
 import com.group15.yuanyu.data.model.KeyResponse
 import com.group15.yuanyu.data.model.KeywordRequest
 import okhttp3.Interceptor
@@ -16,6 +18,9 @@ import java.util.concurrent.TimeUnit
 interface DictionaryApi {
     @POST("api/v1/dictionary/key/")
     suspend fun search(@Body body: KeywordRequest): KeyResponse
+
+    @POST("api/v1/dictionary/all/")
+    suspend fun all(@Body body: AllWordsRequest): AllWordsResponse
 }
 
 object ApiClient {

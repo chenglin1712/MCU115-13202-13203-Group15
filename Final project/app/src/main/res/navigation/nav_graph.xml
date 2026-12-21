@@ -6,4 +6,5 @@
     <fragment android:id="@+id/favoritesFragment" android:name="com.group15.yuanyu.ui.favorites.FavoritesFragment" />
     <fragment android:id="@+id/timerFragment" android:name="com.group15.yuanyu.ui.timer.TimerFragment" />
     <fragment android:id="@+id/recordFragment" android:name="com.group15.yuanyu.ui.record.RecordFragment" />
+    <fragment android:id="@+id/accountFragment" android:name="com.group15.yuanyu.ui.account.AccountFragment" />
 </navigation>

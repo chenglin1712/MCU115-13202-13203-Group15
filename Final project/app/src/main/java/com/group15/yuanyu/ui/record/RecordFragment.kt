@@ -1,13 +1,11 @@
 package com.group15.yuanyu.ui.record
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.lifecycle.lifecycleScope
-import com.google.firebase.auth.FirebaseAuth
 import com.group15.yuanyu.R
 import com.group15.yuanyu.data.db.PageVisitDao
 import com.group15.yuanyu.data.db.SessionDao
@@ -16,7 +14,6 @@ import com.group15.yuanyu.data.model.StudySession
 import com.group15.yuanyu.data.provider.StudyRecordProvider
 import com.group15.yuanyu.databinding.FragmentRecordBinding
 import com.group15.yuanyu.databinding.ItemRecordRowBinding
-import com.group15.yuanyu.ui.login.LoginActivity
 import com.group15.yuanyu.util.BaseFragment
 import com.group15.yuanyu.util.formatDuration
 import kotlinx.coroutines.Dispatchers
@@ -42,13 +39,6 @@ class RecordFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         b.btnFeedback.setOnClickListener { FeedbackDialogFragment().show(childFragmentManager, "feedback") }
-        b.btnLogout.setOnClickListener {
-            FirebaseAuth.getInstance().signOut()
-            startActivity(
-                Intent(requireContext(), LoginActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
-            )
-        }
     }
 
     override fun onResume() {

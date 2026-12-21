@@ -5,6 +5,15 @@ import com.google.gson.annotations.SerializedName
 /** 後端 POST /api/v1/dictionary/key/ 的請求 */
 data class KeywordRequest(val keyword: String, val tribe: String)
 
+/** POST /api/v1/dictionary/all/：列出某族語全部詞條（分頁、可依首字母篩選） */
+data class AllWordsRequest(val tribe: String, val limit: Int, val offset: Int, val letter: String?)
+
+data class AllWordsResponse(
+    @SerializedName("all_results") val results: Map<String, List<WordResult>>?,
+    val total: Int?,
+    @SerializedName("available_letters") val letters: List<String>?,
+)
+
 /** 後端回應：exact（完全符合）與 fuzzy（相近，依分類分組） */
 data class KeyResponse(
     @SerializedName("exact_match_results") val exact: Map<String, List<WordResult>>?,
